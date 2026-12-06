@@ -11,19 +11,21 @@
         }
 
         body {
-            background-color: #cfe3ff;
-            margin: 0;
-            min-height: 100vh;
-            padding: 20px 16px;
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url("https://skcet.ac.in/wp-content/uploads/2023/12/Campus-7.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             display: flex;
             justify-content: center;
             align-items: center;
+            min-height: 100vh;
         }
 
         .container {
-            background-color: white;
+            background-color: rgba(180, 187, 200, 0.8);
             width: 100%;
-            max-width: 480px;
+            max-width: 540px;
             margin: auto;
             padding: 20px;
             border: 1px solid #cccccc;
@@ -172,5 +174,59 @@
             </div>
         </form>
     </div>
+
+    <script>
+document.querySelector("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let category = document.getElementById("category").value;
+    let location = document.getElementById("location").value;
+    let description = document.getElementById("description").value;
+    let priority = document.getElementById("priority").value;
+    let name = document.getElementById("reporterName").value;
+    let photo = document.getElementById("photo").files[0];
+
+    let reports = JSON.parse(localStorage.getItem("reports")) || [];
+
+    function saveReport(photoData) {
+        let report = {
+            id: "CP-" + (101 + reports.length),
+            category: category,
+            location: location,
+            description: description,
+            priority: priority,
+            name: name,
+            photo: photoData,
+            status: "Pending",
+            date: new Date().toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+        })
+    };
+
+        reports.push(report);
+
+        localStorage.setItem("reports", JSON.stringify(reports));
+
+        alert("Report submitted successfully!");
+
+        document.querySelector("form").reset();
+    }
+
+    if (photo) {
+        let reader = new FileReader();
+
+        reader.onload = function() {
+            saveReport(reader.result);
+        };
+
+        reader.readAsDataURL(photo);
+    } else {
+        saveReport("");
+    }
+});
+</script>
+
 </body>
 </html>
