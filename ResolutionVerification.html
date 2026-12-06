@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Resolution Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #cfe3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border: 1px solid #cccccc;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 6px;
+            color: #222;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        select, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        button:hover {
+            background-color: #0052a3;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Resolution Verification</h2>
+        <p>Confirm whether an issue was resolved and record student feedback.</p>
+
+        <form>
+            <label for="issue">Select issue </label>
+            <select id="issue" required>
+                <option value="" disabled selected>Choose an issue</option>
+                <option value="ISS-101">ISS-101 — Broken AC in Room 204</option>
+                <option value="ISS-102">ISS-102 — Wi-Fi down in Library</option>
+                <option value="ISS-103">ISS-103 — Water leak near Main Gate</option>
+            </select>
+
+            <label for="resolved">Has the issue been resolved? *</label>
+            <select id="resolved" required>
+                <option value="Yes, resolved">Yes, resolved</option>
+                <option value="No, still unresolved">No, still unresolved</option>
+            </select>
+
+            <label for="rating">Resolution rating (1–5)</label>
+            <select id="rating">
+                <option value="5">5 — Excellent</option>
+                <option value="4">4 — Good</option>
+                <option value="3">3 — Average</option>
+                <option value="2">2 — Poor</option>
+                <option value="1">1 — Very poor</option>
+            </select>
+
+            <label for="notes">Additional feedback (optional)</label>
+            <textarea id="notes" placeholder="Write any extra comments..."></textarea>
+
+            <button type="button">Save feedback</button>
+        </form>
+    </div>
+</body>
+</html>

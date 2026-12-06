@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Issues - CampusPulse</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #cfe3ff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #222222;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #cccccc;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 10px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .filters input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 14px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: bold;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .LOW {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .MEDIUM {
+            background-color: #fef3c7;
+            color: #b45309;
+        }
+
+        .HIGH {
+            background-color: #ffedd5;
+            color: #c2410c;
+        }
+
+        .EMERGENCY {
+            background-color: #7f1d1d;
+            color: white;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #666666;
+            margin: 0;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Issue Tracking Center</h2>
+
+        <div class="filters">
+            <input type="text" placeholder="Search reports by ID, title, or location">
+
+            <select>
+                <option>All statuses</option>
+                <option>Pending</option>
+                <option>Assigned</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+                <option>Reopened</option>
+            </select>
+
+            <select>
+                <option>All priorities</option>
+                <option>LOW</option>
+                <option>MEDIUM</option>
+                <option>HIGH</option>
+                <option>EMERGENCY</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Issue ID</th>
+                    <th>Issue</th>
+                    <th>Location</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Reported</th>
+                </tr>
+
+                <tr>
+                    <td><strong>CP-101</strong></td>
+                    <td>Projector not turning on</td>
+                    <td>Block A - Room 204</td>
+                    <td><span class="badge HIGH">HIGH</span></td>
+                    <td>Pending</td>
+                    <td>Nov 12, 2026</td>
+                </tr>
+
+                <tr>
+                    <td><strong>CP-102</strong></td>
+                    <td>Water cooler leaking</td>
+                    <td>Ground Floor Corridor</td>
+                    <td><span class="badge MEDIUM">MEDIUM</span></td>
+                    <td>In Progress</td>
+                    <td>Nov 13, 2026</td>
+                </tr>
+
+                <tr>
+                    <td><strong>CP-103</strong></td>
+                    <td>Broken classroom window latch</td>
+                    <td>Science Lab 2</td>
+                    <td><span class="badge LOW">LOW</span></td>
+                    <td>Resolved</td>
+                    <td>Nov 10, 2026</td>
+                </tr>
+
+                <tr>
+                    <td><strong>CP-104</strong></td>
+                    <td>Exposed electrical wire near switchboard</td>
+                    <td>Main Auditorium</td>
+                    <td><span class="badge EMERGENCY">EMERGENCY</span></td>
+                    <td>Assigned</td>
+                    <td>Nov 14, 2026</td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>

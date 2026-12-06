@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <title>Notifications Center</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e3f2fd;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 0;
+      width: 100%;
+      max-width: 450px;
+      box-sizing: border-box;
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #1a1a1a;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: #666666;
+    }
+    .notification {
+      background-color: #f9fafb;
+      border-left: 4px solid #0066cc;
+      padding: 12px;
+      border-radius: 0;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #222222;
+    }
+    .time {
+      display: block;
+      font-size: 12px;
+      color: #777777;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Notifications center</h2>
+    <p class="subtitle">Recent activity recorded by this local demo.</p>
+
+    <div class="notification">
+      Issue #104 (Broken AC in Room 204) was marked Resolved.
+      <span class="time">2 mins ago</span>
+    </div>
+
+    <div class="notification">
+      Issue #103 (Wi-Fi down in Library) was assigned to IT Support.
+      <span class="time">1 hour ago</span>
+    </div>
+
+    <div class="notification">
+      New issue #102 reported at Main Gate.
+      <span class="time">Yesterday</span>
+    </div>
+  </div>
+
+</body>
+</html>
