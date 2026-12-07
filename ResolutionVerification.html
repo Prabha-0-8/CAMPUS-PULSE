@@ -84,9 +84,6 @@
             <label for="issue">Select issue </label>
             <select id="issue" required>
                 <option value="" disabled selected>Choose an issue</option>
-                <option value="ISS-101">ISS-101 — Broken AC in Room 204</option>
-                <option value="ISS-102">ISS-102 — Wi-Fi down in Library</option>
-                <option value="ISS-103">ISS-103 — Water leak near Main Gate</option>
             </select>
 
             <label for="resolved">Has the issue been resolved? *</label>
@@ -107,8 +104,78 @@
             <label for="notes">Additional feedback (optional)</label>
             <textarea id="notes" placeholder="Write any extra comments..."></textarea>
 
-            <button type="button">Save feedback</button>
+            <button type="submit">Save feedback</button>
         </form>
     </div>
+
+    <script>
+        const issueSelect = document.getElementById("issue");
+
+        function getReports() {
+            try {
+                return JSON.parse(localStorage.getItem("reports")) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function loadIssues() {
+            const reports = getReports();
+            const previous = issueSelect.value;
+
+            issueSelect.innerHTML = "";
+
+            if (reports.length === 0) {
+                const none = document.createElement("option");
+                none.value = "";
+                none.disabled = true;
+                none.selected = true;
+                none.textContent = "No issues reported yet";
+                issueSelect.appendChild(none);
+                return;
+            }
+
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.disabled = true;
+            placeholder.selected = true;
+            placeholder.textContent = "Choose an issue";
+            issueSelect.appendChild(placeholder);
+
+            reports.forEach(function (r) {
+                const opt = document.createElement("option");
+                opt.value = r.id;
+                opt.textContent = r.id + " \u2014 " + r.category + " issue at " + r.location;
+                issueSelect.appendChild(opt);
+            });
+
+            if (previous) issueSelect.value = previous;
+        }
+
+        loadIssues();
+
+        // keep the list fresh if a report is added in another tab or when returning to this page
+        window.addEventListener("storage", loadIssues);
+        window.addEventListener("pageshow", loadIssues);
+
+        document.querySelector("form").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const reports = getReports();
+            const report = reports.find(function (r) { return r.id === issueSelect.value; });
+            if (!report) return;
+
+            const resolved = document.getElementById("resolved").value;
+            report.status = resolved === "Yes, resolved" ? "Resolved" : "Pending";
+            report.rating = document.getElementById("rating").value;
+            report.feedback = document.getElementById("notes").value;
+
+            localStorage.setItem("reports", JSON.stringify(reports));
+
+            alert("Feedback saved successfully!");
+            this.reset();
+            loadIssues();
+        });
+    </script>
 </body>
 </html>
