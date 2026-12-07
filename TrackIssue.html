@@ -240,6 +240,41 @@ reports.forEach(function(report) {
 });
 </script>
 
+<script>
+(function () {
+    const searchBox = document.querySelector(".filters input");
+    const [statusSelect, prioritySelect] = document.querySelectorAll(".filters select");
+
+    function applyFilters() {
+        const text = searchBox.value.trim().toLowerCase();
+        const status = statusSelect.value;
+        const priority = prioritySelect.value;
+
+        document.querySelectorAll("table tr").forEach(function (row) {
+            if (row.querySelector("th")) return; // skip header row
+
+            const cells = row.cells;
+            const searchable = (cells[0].textContent + " " +
+                                cells[1].textContent + " " +
+                                cells[2].textContent).toLowerCase();
+
+            const matchesText = searchable.includes(text);
+            const matchesStatus = status === "All statuses" ||
+                                  cells[4].textContent.trim() === status;
+            const matchesPriority = priority === "All priorities" ||
+                                    cells[3].textContent.trim() === priority;
+
+            row.style.display =
+                (matchesText && matchesStatus && matchesPriority) ? "" : "none";
+        });
+    }
+
+    searchBox.addEventListener("input", applyFilters);
+    statusSelect.addEventListener("change", applyFilters);
+    prioritySelect.addEventListener("change", applyFilters);
+})();
+</script>
+
 
 </body>
 </html>
