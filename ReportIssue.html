@@ -228,5 +228,20 @@ document.querySelector("form").addEventListener("submit", function(e) {
 });
 </script>
 
+<script>
+document.addEventListener("submit", function () {
+    var category = document.getElementById("category").value;
+    var location = document.getElementById("location").value;
+    var priority = document.getElementById("priority").value;
+
+    var notifications = JSON.parse(localStorage.getItem("notifications")) || [];
+    notifications.unshift({
+        message: "New issue reported: " + category + " at " + location + " (" + priority + " priority).",
+        time: Date.now()
+    });
+    localStorage.setItem("notifications", JSON.stringify(notifications));
+}, true);
+</script>
+
 </body>
 </html>

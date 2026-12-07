@@ -4,19 +4,19 @@
 
   <title>Notifications Center</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #e3f2fd;
-      min-height: 100vh;
-      margin: 0;
-      padding: 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-sizing: border-box;
-    }
+        body {
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrPWQIV2XDNtbOKrz0etZumxoX9lZvTojGhlNp69XZMA&s=10");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
     .card {
-      background: #ffffff;
+      background: rgb(255, 255, 255, 0.8);
       padding: 24px;
       border-radius: 0;
       width: 100%;
@@ -54,23 +54,50 @@
 
   <div class="card">
     <h2>Notifications center</h2>
-    <p class="subtitle">Recent activity recorded by this local demo.</p>
-
-    <div class="notification">
-      Issue #104 (Broken AC in Room 204) was marked Resolved.
-      <span class="time">2 mins ago</span>
-    </div>
-
-    <div class="notification">
-      Issue #103 (Wi-Fi down in Library) was assigned to IT Support.
-      <span class="time">1 hour ago</span>
-    </div>
-
-    <div class="notification">
-      New issue #102 reported at Main Gate.
-      <span class="time">Yesterday</span>
-    </div>
+    <p class="subtitle">Recent activity recorded by this website.</p>
   </div>
 
+<script>
+var notifications = JSON.parse(localStorage.getItem("notifications")) || [];
+var subtitle = document.querySelector(".subtitle");
+
+// keep only the newest 5 and delete the older ones from storage
+notifications = notifications.slice(0, 5);
+localStorage.setItem("notifications", JSON.stringify(notifications));
+
+function timeAgo(time) {
+    var seconds = Math.floor((Date.now() - time) / 1000);
+
+    if (seconds < 60) return "Just now";
+
+    var minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return minutes + (minutes === 1 ? " minute ago" : " minutes ago");
+
+    var hours = Math.floor(minutes / 60);
+    if (hours < 24) return hours + (hours === 1 ? " hour ago" : " hours ago");
+
+    var days = Math.floor(hours / 24);
+    return days + (days === 1 ? " day ago" : " days ago");
+}
+
+notifications.reverse().forEach(function (item) {
+    if (typeof item === "string") {
+        item = { message: item, time: null };
+    }
+
+    var div = document.createElement("div");
+    div.className = "notification";
+    div.textContent = item.message;
+
+    if (typeof item.time === "number") {
+        var span = document.createElement("span");
+        span.className = "time";
+        span.textContent = timeAgo(item.time);
+        div.appendChild(span);
+    }
+
+    subtitle.after(div);
+});
+</script>
 </body>
 </html>

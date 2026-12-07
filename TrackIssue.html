@@ -153,46 +153,6 @@
                     <th>Reported</th>
                     <th>Action</th>
                 </tr>
-
-                <tr>
-                    <td><strong>CP-101</strong></td>
-                    <td>Projector not turning on</td>
-                    <td>Block A - Room 204</td>
-                    <td><span class="badge HIGH">HIGH</span></td>
-                    <td>Pending</td>
-                    <td>Nov 12, 2026</td>
-                    <td><button onclick="this.closest('tr').remove()">Delete</button></td>
-                </tr>
-
-                <tr>
-                    <td><strong>CP-102</strong></td>
-                    <td>Water cooler leaking</td>
-                    <td>Ground Floor Corridor</td>
-                    <td><span class="badge MEDIUM">MEDIUM</span></td>
-                    <td>In Progress</td>
-                    <td>Nov 13, 2026</td>
-                    <td><button onclick="this.closest('tr').remove()">Delete</button></td>
-                </tr>
-
-                <tr>
-                    <td><strong>CP-103</strong></td>
-                    <td>Broken classroom window latch</td>
-                    <td>Science Lab 2</td>
-                    <td><span class="badge LOW">LOW</span></td>
-                    <td>Resolved</td>
-                    <td>Nov 10, 2026</td>
-                    <td><button onclick="this.closest('tr').remove()">Delete</button></td>
-                </tr>
-
-                <tr>
-                    <td><strong>CP-104</strong></td>
-                    <td>Exposed electrical wire near switchboard</td>
-                    <td>Main Auditorium</td>
-                    <td><span class="badge EMERGENCY">EMERGENCY</span></td>
-                    <td>Assigned</td>
-                    <td>Nov 14, 2026</td>
-                    <td><button onclick="this.closest('tr').remove()">Delete</button></td>
-                </tr>
             </table>
         </div>
 
@@ -275,6 +235,22 @@ reports.forEach(function(report) {
 })();
 </script>
 
+<script>
+document.addEventListener("click", function (event) {
+    if (event.target.textContent !== "Delete") return;
+
+    var row = event.target.closest("tr");
+    var id = row.cells[0].textContent;
+    var title = row.cells[1].textContent;
+
+    var notifications = JSON.parse(localStorage.getItem("notifications")) || [];
+    notifications.unshift({
+        message: "Issue " + id + " (" + title + ") was deleted.",
+        time: Date.now()
+    });
+    localStorage.setItem("notifications", JSON.stringify(notifications));
+});
+</script>
 
 </body>
 </html>
