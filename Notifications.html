@@ -3,6 +3,8 @@
 <head>
 
   <title>Notifications Center</title>
+  <link rel="icon" type="image/png" href="CampusPulse.png">
+  
   <style>
         body {
             background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrPWQIV2XDNtbOKrz0etZumxoX9lZvTojGhlNp69XZMA&s=10");
@@ -61,7 +63,6 @@
 var notifications = JSON.parse(localStorage.getItem("notifications")) || [];
 var subtitle = document.querySelector(".subtitle");
 
-// keep only the newest 5 and delete the older ones from storage
 notifications = notifications.slice(0, 5);
 localStorage.setItem("notifications", JSON.stringify(notifications));
 

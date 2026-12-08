@@ -3,6 +3,8 @@
 <head>
 
     <title>Resolution Verification</title>
+    <link rel="icon" type="image/png" href="CampusPulse.png">
+    
     <style>
         body {
             background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzVwtGuWM1NoA01TgMMkU_SHU84MKwDgY19006YtZkpQ&s=10");
@@ -154,7 +156,6 @@
 
         loadIssues();
 
-        // keep the list fresh if a report is added in another tab or when returning to this page
         window.addEventListener("storage", loadIssues);
         window.addEventListener("pageshow", loadIssues);
 

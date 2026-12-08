@@ -3,6 +3,7 @@
 <head>
 
   <title>CampusPulse - Admin Console</title>
+  <link rel="icon" type="image/png" href="CampusPulse.png">
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -315,8 +316,6 @@
   }
 
   render();
-
-  // Refresh if data changes in another tab, or when returning to this page
   window.addEventListener("storage", render);
   window.addEventListener("pageshow", render);
 </script>
