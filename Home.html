@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>CampusPulse - Main Portal</title>
+  <title>Campus-Pulse - Main Portal</title>
   <style>
     body {
       font-family: Arial, sans-serif;
       margin: 0;
       padding: 0;
-      background-color: #dceeff;
+      background-color: #515253;
       color: #333;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: auto 1fr auto;
       min-height: 100vh;
     }
 
     header {
-      background-color: #0056b3;
+      grid-column: 1 / -1;
+      background-color: #000000;
       color: white;
       padding: 15px 20px;
     }
@@ -26,17 +28,17 @@
     }
 
     nav {
-      background-color: #ffffff;
-      border-bottom: 1px solid #ddd;
-      padding: 10px 20px;
+      background-color: #3d3c3c;
+      border-right: 1px solid #ddd;
+      padding: 15px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
     }
 
     .nav-btn {
       display: inline-block;
-      background-color: blue;
+      background-color: rgb(3, 3, 3);
       color: white;
       border: 1px solid #ccc;
       padding: 8px 14px;
@@ -47,6 +49,12 @@
 
     .nav-btn:hover {
       background-color: #e2e6ea;
+    }
+
+    .nav-btn:focus {
+      background-color: #ff9800;
+      color: black;
+      outline: none;
     }
 
     .main-frame-container {
@@ -65,19 +73,20 @@
     }
 
     footer {
-      background-color: #ffffff;
+      grid-column: 1 / -1;
+      background-color: #000000;
       border-top: 1px solid #ddd;
       text-align: center;
       padding: 10px;
       font-size: 13px;
-      color: #666;
+      color: #ffffff;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>CampusPulse Portal</h1>
+    <h1>Campus-Pulse Portal</h1>
   </header>
 
   <nav id="navMenu">
@@ -93,7 +102,7 @@
   </div>
 
   <footer>
-    &copy; 2026 CampusPulse — Beginner Web Development Project
+    &copy; 2026 Campus-Pulse — Campus Issue Reporting and Management System
   </footer>
 
 </body>

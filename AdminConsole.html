@@ -7,20 +7,22 @@
     body {
       font-family: Arial, sans-serif;
       background-color: #dbeafe;
-      color: #333;
-      margin: 0;
-      padding: 20px;
+      background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url("https://skcet.ac.in/wp-content/uploads/2023/12/Campus-3.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #222;
     }
     .container {
-      max-width: 1000px;
+      max-width: 1100px;
       margin: 0 auto;
-      background-color: #ffffff;
+      background-color: rgb(255, 255, 255, 0.8);
       padding: 25px;
-      border-radius: 0;
       border: 1px solid #ddd;
     }
     .header {
-      border-bottom: 2px solid #eee;
+      border-bottom: 2px solid #000000;
       padding-bottom: 15px;
       margin-bottom: 20px;
     }
@@ -41,25 +43,44 @@
       color: #555;
       margin-top: 10px;
     }
+    .table-wrapper {
+      overflow-x: auto;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
       margin: 15px 0 30px;
     }
     th, td {
-      border: 1px solid #ddd;
+      border: 1px solid #2d2b2b;
       padding: 10px;
       text-align: left;
       font-size: 14px;
     }
     th {
-      background-color: #0056b3;
+      background-color: #1c1c1d;
       color: white;
     }
 
     .priority-high { color: #d9534f; font-weight: bold; }
     .priority-medium { color: #f0ad4e; font-weight: bold; }
     .priority-low { color: #5cb85c; font-weight: bold; }
+    .priority-emergency { color: #7f1d1d; font-weight: bold; }
+    .photo-thumb { width: 60px; height: auto; display: block; }
+
+    .status-select {
+      padding: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      border: 1px solid #ccc;
+      cursor: pointer;
+    }
+    .status-Pending     { background-color: #ffc400; }
+    .status-Assigned    { background-color: #ffc400; }
+    .status-In-Progress { background-color: #ffc400; }
+    .status-Resolved    { background-color: #ffc400; }
+    .status-Reopened    { background-color: #ffc400; }
+
     .stats-grid {
       display: flex;
       gap: 15px;
@@ -86,7 +107,7 @@
       color: #666;
     }
     .signals-box {
-      background-color: #fff3cd;
+      background-color: #fad900a7;
       border: 1px solid #ffeeba;
       padding: 15px;
       border-radius: 0;
@@ -99,89 +120,206 @@
       font-size: 12px;
       color: #666;
     }
-
   </style>
 </head>
 <body>
 
   <div class="container">
     <div class="header">
-      <span class="badge">ADMIN DEMO</span>
+      <span class="badge">ADMIN</span>
       <h1>Admin Operations Console</h1>
-      <p>Assign departments, update issue status, and inspect campus trends.</p>
-
+      <p>Update issue status and inspect campus trends.</p>
     </div>
 
     <h2>Campus Issues</h2>
-    <p>Sample issue records:</p>
 
-    <table>
-      <thead>
-        <tr>
-          <th>ID / Issue</th>
-          <th>Priority</th>
-          <th>Department</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>CP-101</strong><br>Broken projector in Room 204</td>
-          <td class="priority-high">High</td>
-          <td>Electrical</td>
-          <td><strong>Pending</strong></td>
-        </tr>
-        <tr>
-          <td><strong>CP-102</strong><br>Leaking tap in Main Canteen</td>
-          <td class="priority-medium">Medium</td>
-          <td>Maintenance</td>
-          <td><strong>In Progress</strong></td>
-        </tr>
-        <tr>
-          <td><strong>CP-103</strong><br>Wi-Fi disconnected in Library</td>
-          <td class="priority-high">High</td>
-          <td>IT Support</td>
-          <td><strong>Assigned</strong></td>
-        </tr>
-        <tr>
-          <td><strong>CP-104</strong><br>Flickering hallway light</td>
-          <td class="priority-low">Low</td>
-          <td>Electrical</td>
-          <td><strong>Resolved</strong></td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID / Issue</th>
+            <th>Location</th>
+            <th>Priority</th>
+            <th>Department</th>
+            <th>Reported By</th>
+            <th>Date</th>
+            <th>Rating / Feedback</th>
+            <th>Photo</th>
+            <th>Status (Admin)</th>
+          </tr>
+        </thead>
+        <tbody id="issueBody"></tbody>
+      </table>
+    </div>
 
     <h2>Operations Analytics</h2>
-    <p>Summary calculated from the four sample records.</p>
 
     <div class="stats-grid">
       <div class="stat-card">
-        <h3>3</h3>
+        <h3 id="openCount">0</h3>
         <p><strong>Open workload</strong><br>Not yet resolved</p>
       </div>
       <div class="stat-card">
-        <h3>25%</h3>
+        <h3 id="completionRate">0%</h3>
         <p><strong>Completion rate</strong><br>Resolved / all reports</p>
       </div>
       <div class="stat-card">
-        <h3>Electrical</h3>
+        <h3 id="reopenedCount">0</h3>
+        <p><strong>Reopened</strong><br>Issues sent back for rework</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="topCategory">-</h3>
         <p><strong>Top category</strong><br>Most reported category</p>
       </div>
       <div class="stat-card">
-        <h3>3</h3>
+        <h3 id="deptCount">0</h3>
         <p><strong>Departments</strong><br>Departments in issue queue</p>
       </div>
     </div>
 
     <div class="signals-box">
       <h3>Predictive Maintenance Signals</h3>
-      <p class="small-note">Simple frequency-based flags, not machine-learning predictions.</p>
-      <ul>
-        <li><strong>Flag:</strong> Multiple reports (2) found in <strong>Electrical</strong>. Consider a routine checkup.</li>
-      </ul>
+      <ul id="signalList"></ul>
     </div>
   </div>
+
+<script>
+  var STATUSES = ["Pending", "Assigned", "In Progress", "Resolved", "Reopened"];
+
+  function getReports() {
+    try {
+      return JSON.parse(localStorage.getItem("reports")) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function addNotification(message) {
+    var notifications = [];
+    try {
+      notifications = JSON.parse(localStorage.getItem("notifications")) || [];
+    } catch (e) {}
+    notifications.unshift({ message: message, time: Date.now() });
+    localStorage.setItem("notifications", JSON.stringify(notifications));
+  }
+
+  function addCell(row, text) {
+    var td = row.insertCell();
+    td.textContent = text;
+    return td;
+  }
+
+  function render() {
+    var reports = getReports();
+    var body = document.getElementById("issueBody");
+    var counts = {};
+    body.innerHTML = "";
+
+    if (reports.length === 0) {
+      var emptyRow = body.insertRow();
+      var empty = addCell(emptyRow, "No issues reported yet.");
+      empty.colSpan = 9;
+    }
+
+    reports.forEach(function (r) {
+      var row = body.insertRow();
+
+      var idCell = row.insertCell();
+      var strong = document.createElement("strong");
+      strong.textContent = r.id;
+      idCell.appendChild(strong);
+      idCell.appendChild(document.createElement("br"));
+      idCell.appendChild(document.createTextNode(r.description));
+
+      addCell(row, r.location);
+
+      var pCell = addCell(row, r.priority);
+      pCell.className = "priority-" + String(r.priority).toLowerCase();
+
+      addCell(row, r.category);
+      addCell(row, r.name);
+      addCell(row, r.date);
+
+      var fb = r.rating ? r.rating + "/5" + (r.feedback ? " - " + r.feedback : "") : "-";
+      addCell(row, fb);
+
+      var photoCell = row.insertCell();
+      if (r.photo) {
+        var img = document.createElement("img");
+        img.src = r.photo;
+        img.className = "photo-thumb";
+        photoCell.appendChild(img);
+      } else {
+        photoCell.textContent = "-";
+      }
+
+      var sCell = row.insertCell();
+      var select = document.createElement("select");
+      select.className = "status-select status-" + r.status.replace(" ", "-");
+      STATUSES.forEach(function (s) {
+        var opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        if (s === r.status) opt.selected = true;
+        select.appendChild(opt);
+      });
+      select.addEventListener("change", function () {
+        updateStatus(r.id, select.value);
+      });
+      sCell.appendChild(select);
+
+      counts[r.category] = (counts[r.category] || 0) + 1;
+    });
+
+    var total = reports.length;
+    var resolved = reports.filter(function (r) { return r.status === "Resolved"; }).length;
+    var reopened = reports.filter(function (r) { return r.status === "Reopened"; }).length;
+    var categories = Object.keys(counts);
+
+    document.getElementById("openCount").textContent = total - resolved;
+    document.getElementById("completionRate").textContent =
+      (total ? Math.round(resolved / total * 100) : 0) + "%";
+    document.getElementById("reopenedCount").textContent = reopened;
+    document.getElementById("deptCount").textContent = categories.length;
+
+    var top = "-";
+    categories.forEach(function (c) { if (top === "-" || counts[c] > counts[top]) top = c; });
+    document.getElementById("topCategory").textContent = top;
+
+    var list = document.getElementById("signalList");
+    list.innerHTML = "";
+    var flagged = categories.filter(function (c) { return counts[c] >= 2; });
+
+    if (flagged.length === 0) {
+      list.innerHTML = "<li>No repeated issues detected yet.</li>";
+    }
+    flagged.forEach(function (c) {
+      var li = document.createElement("li");
+      li.innerHTML = "<strong>Flag:</strong> Multiple reports (" + counts[c] +
+        ") found in <strong>" + c + "</strong>. Consider a routine checkup.";
+      list.appendChild(li);
+    });
+  }
+
+  function updateStatus(id, newStatus) {
+    var reports = getReports();
+    var report = reports.find(function (r) { return r.id === id; });
+    if (!report) return;
+
+    var oldStatus = report.status;
+    report.status = newStatus;
+    localStorage.setItem("reports", JSON.stringify(reports));
+
+    addNotification("Admin changed status of " + id + " from " + oldStatus + " to " + newStatus + ".");
+    render();
+  }
+
+  render();
+
+  // Refresh if data changes in another tab, or when returning to this page
+  window.addEventListener("storage", render);
+  window.addEventListener("pageshow", render);
+</script>
 
 </body>
 </html>
