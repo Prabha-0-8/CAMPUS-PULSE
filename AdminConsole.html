@@ -45,6 +45,24 @@
       color: #555;
       margin-top: 10px;
     }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .filters input,
+    .filters select {
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .filters input {
+      flex: 1;
+      min-width: 220px;
+    }
+
     .table-wrapper {
       overflow-x: auto;
     }
@@ -135,6 +153,37 @@
 
     <h2>Campus Issues</h2>
 
+    <div class="filters">
+      <input type="text" id="searchBox" placeholder="Search reports by ID, issue, or location">
+
+      <select id="statusFilter">
+        <option>All statuses</option>
+        <option>Pending</option>
+        <option>Assigned</option>
+        <option>In Progress</option>
+        <option>Resolved</option>
+        <option>Reopened</option>
+      </select>
+
+      <select id="priorityFilter">
+        <option>All priorities</option>
+        <option>LOW</option>
+        <option>MEDIUM</option>
+        <option>HIGH</option>
+        <option>EMERGENCY</option>
+      </select>
+
+      <select id="ratingFilter">
+        <option value="All ratings">All ratings</option>
+        <option value="1">1/5</option>
+        <option value="2">2/5</option>
+        <option value="3">3/5</option>
+        <option value="4">4/5</option>
+        <option value="5">5/5</option>
+        <option value="none">Not rated</option>
+      </select>
+    </div>
+
     <div class="table-wrapper">
       <table>
         <thead>
@@ -211,6 +260,22 @@
     return td;
   }
 
+  // Returns true if a report passes the search box + status + priority filters
+  function matchesFilters(r) {
+    var text = document.getElementById("searchBox").value.trim().toLowerCase();
+    var status = document.getElementById("statusFilter").value;
+    var priority = document.getElementById("priorityFilter").value;
+    var rating = document.getElementById("ratingFilter").value;
+
+    var searchable = (r.id + " " + r.category + " " + r.description + " " + r.location).toLowerCase();
+
+    return searchable.indexOf(text) !== -1 &&
+      (status === "All statuses" || r.status === status) &&
+      (priority === "All priorities" || String(r.priority).toUpperCase() === priority) &&
+      (rating === "All ratings" ||
+        (rating === "none" ? !r.rating : Number(r.rating) === Number(rating)));
+  }
+
   function render() {
     var reports = getReports();
     var body = document.getElementById("issueBody");
@@ -224,6 +289,12 @@
     }
 
     reports.forEach(function (r) {
+      // Count every report for analytics, even ones hidden by the filters
+      counts[r.category] = (counts[r.category] || 0) + 1;
+
+      // Skip table rows that don't match the filters
+      if (!matchesFilters(r)) return;
+
       var row = body.insertRow();
 
       var idCell = row.insertCell();
@@ -269,9 +340,14 @@
         updateStatus(r.id, select.value);
       });
       sCell.appendChild(select);
-
-      counts[r.category] = (counts[r.category] || 0) + 1;
     });
+
+    // Message when reports exist but none match the current filters
+    if (reports.length > 0 && body.rows.length === 0) {
+      var noMatch = body.insertRow();
+      var cell = addCell(noMatch, "No issues match your filters.");
+      cell.colSpan = 9;
+    }
 
     var total = reports.length;
     var resolved = reports.filter(function (r) { return r.status === "Resolved"; }).length;
@@ -315,6 +391,12 @@
     addNotification("Admin changed status of " + id + " from " + oldStatus + " to " + newStatus + ".");
     render();
   }
+
+  // Re-render whenever a filter changes
+  document.getElementById("searchBox").addEventListener("input", render);
+  document.getElementById("statusFilter").addEventListener("change", render);
+  document.getElementById("priorityFilter").addEventListener("change", render);
+  document.getElementById("ratingFilter").addEventListener("change", render);
 
   render();
   window.addEventListener("storage", render);
