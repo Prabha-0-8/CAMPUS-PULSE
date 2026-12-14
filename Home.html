@@ -53,6 +53,7 @@
       background-color: #e2e6ea;
     }
 
+    .nav-btn.active,
     .nav-btn:focus {
       background-color: #ff9800;
       color: black;
@@ -106,6 +107,22 @@
   <footer>
     &copy; 2026 Campus-Pulse — Campus Issue Reporting and Management System
   </footer>
+
+  <script>
+    const menuItems = document.querySelectorAll(".nav-btn");
+
+    menuItems[0].classList.add("active");
+
+    menuItems.forEach(function(item) {
+      item.addEventListener("click", function() {
+        menuItems.forEach(function(link) {
+          link.classList.remove("active");
+        });
+
+        this.classList.add("active");
+      });
+    });
+  </script>
 
 </body>
 </html>
